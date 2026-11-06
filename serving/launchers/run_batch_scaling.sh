@@ -1,6 +1,6 @@
 #!/bin/bash
 # Batch-size scaling (ruler_batch.py): one arm on one GPU, B = 1 2 4 8 in turn; every request decodes the
-# forced question + 128 answer tokens (EOS ignored). Results: $KV_OFFLOAD/out/<run>/<tag>_b<B>/summary.json.
+# forced question + 128 answer tokens (EOS ignored). Results: serving/benchmarks/out/<run>/<tag>_b<B>/summary.json.
 # usage: run_batch_scaling.sh <run> <gpu> <numa node> <arm: vkv|recall|evict> [eps]     (vkv: delta 0.05)
 #   CONTEXT  32k (default: rows 0:4 of 4 tasks = 16 requests, max_model_len 46000) or
 #            128k (rows 0:2 = 8 requests, prompts 133k-193k, max_model_len 200000)

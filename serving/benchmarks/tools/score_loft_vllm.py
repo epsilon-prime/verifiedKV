@@ -1,5 +1,5 @@
 """LOFT scores of ruler_vllm.py --bench loft runs, with LOFT's official answer parser (the harness's
-final_eval/scoring/score_loft.py: the first line holding "[...]" only, no fallback) and kvpress's
+experiments/quality/loft_official/score_loft.py: the first line holding "[...]" only, no fallback) and kvpress's
 calculate_metrics. Reports subspan_em (the harness's reported metric) per task and arm, plus
 the timing / fetch means of the rows.
 
@@ -10,12 +10,13 @@ the timing / fetch means of the rows.
 import argparse
 import importlib.util
 import json
+import os
 import sys
 from pathlib import Path
 
 import pandas as pd
 
-VKV = Path(__file__).resolve().parents[2]
+VKV = Path(os.environ.get("VKV_ROOT", str(Path(__file__).resolve().parents[3])))
 
 
 def _load(name, path):

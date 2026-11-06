@@ -1,6 +1,6 @@
 #!/bin/bash
 # LOFT RAG at 128k (ruler_vllm.py --bench loft, forced question), arms in turn on one GPU; per row: ttft, tpot,
-# latency, bytes fetched. Score with $KV_OFFLOAD/tools/score_loft_vllm.py out/<run> (LOFT's official parser).
+# latency, bytes fetched. Score with tools/score_loft_vllm.py out/<run> (LOFT's official parser).
 # usage: run_loft.sh <run> <rows a:b> <gpu> <numa node> <arm...>
 #   arms: dense kvzip-evict vkv vkv-compact offload-recall offload-recall-compact
 #   LOFT_TASKS  default: all 5 (nq hotpotqa musique qampari quest) at 128k
