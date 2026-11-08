@@ -1,4 +1,4 @@
-# Verbatim copy of verifiedkv/algo.py (Algorithm 2 of the paper), plus the kvpress helpers Vkv1Press uses (end of file).
+# Verbatim copy of verkv/algo.py (Algorithm 2 of the paper), plus the kvpress helpers Vkv1Press uses (end of file).
 # Ground truth for offload_package.vkv; do not "optimize" this file.
 
 """Vkv1 core: truncated Horvitz-Thompson estimation of the attention denominator with a Bernstein certificate and a

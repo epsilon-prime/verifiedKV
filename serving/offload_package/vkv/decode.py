@@ -1,7 +1,7 @@
 """Vkv decode step for one layer: Algorithm 2 on the per-head token engine, then sparse attention.
 
 Per decode row b, query head h (KV head g = h // group), as the harness's ``vkv_final_bias`` does
-per row (``verifiedkv/press_reference.py``):
+per row (``verkv/press_reference.py``):
 
   attended A   every resident cell of (b, g): context entries with r = 1, the sampled tail S,
                generated tokens;

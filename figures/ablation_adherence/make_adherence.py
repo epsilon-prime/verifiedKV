@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Error-adherence ablation: does VerifiedKV keep P(relative error > eps0) <= delta per attention decision?
+"""Error-adherence ablation: does VerKV keep P(relative error > eps0) <= delta per attention decision?
 
-Data: experiments/adherence, VerifiedKV (KVzip scores) at 16x on Qwen3-4B, RULER-32K
+Data: experiments/adherence, VerKV (KVzip scores) at 16x on Qwen3-4B, RULER-32K
 (cwe, niah_multikey_3, niah_multivalue, qa_1; contexts 152-153), eps0 in {0.01, 0.05, 0.1, 0.3} x delta in {0.05, 0.1},
 run twice with the same sampled tokens: planning on the deployed 2-bit sketch (csv/) and on the exact attention
 weights (csv_perfect/, an ideal sketch). Every attention decision (query row x layer, question pass and decode steps)
@@ -50,7 +50,7 @@ mpl.rcParams.update({
 })
 
 INK, GRID = "#000000", "#d9d9d9"
-# Exact sketch = ideal reference (gray, as in the binary-shrinkage figure); 2-bit sketch = deployed (VerifiedKV blue).
+# Exact sketch = ideal reference (gray, as in the binary-shrinkage figure); 2-bit sketch = deployed (VerKV blue).
 C_EXACT, C_2BIT, C_NOFETCH = "#6b6b6b", "#4a78b0", "#b5b5b5"
 EPS = [0.01, 0.05, 0.1, 0.3]
 DEFAULT = (0.05, 0.1)

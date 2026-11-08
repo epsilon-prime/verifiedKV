@@ -1,4 +1,4 @@
-"""Opt-in dumps for replaying VerifiedKV decisions.
+"""Opt-in dumps for replaying VerKV decisions.
 
 VKV_DUMP=<dir> turns it on (eager decode only: run with VKV_GRAPHS=0, VKV_CUDA=1). Written:
   round_<req>.pt        context ids, KVzip scores tau [L, H, ctx] (as the residency read them),

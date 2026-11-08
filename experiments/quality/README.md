@@ -23,9 +23,9 @@ source env.sh
 
 | Arm | Paper name |
 |---|---|
-| `vkv_final_kvzip` | VerifiedKV(C=KVzip, A=2-bit sketch) |
-| `vkv_final_fastkvzip` | VerifiedKV(C=Fast KVzip, A=2-bit sketch) |
-| `vkv_final_perfect` | VerifiedKV(C=KVzip, A=perfect sketch) |
+| `vkv_final_kvzip` | VerKV(C=KVzip, A=2-bit sketch) |
+| `vkv_final_fastkvzip` | VerKV(C=Fast KVzip, A=2-bit sketch) |
+| `vkv_final_perfect` | VerKV(C=KVzip, A=perfect sketch) |
 | `no_press` | Dense |
 | `kvzip_c` | KVzip |
 | `fastkvzip` | Fast KVzip |
@@ -35,7 +35,7 @@ source env.sh
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 ./run_sweeps.sh sweeps_smoke/qwen3-4b_32k_ruler.yaml   # smoke test on development rows
-CUDA_VISIBLE_DEVICES=0 ./run_sweeps.sh sweeps/qwen3-4b_32k_r16_ruler_cwe.yaml # one VerifiedKV sweep
+CUDA_VISIBLE_DEVICES=0 ./run_sweeps.sh sweeps/qwen3-4b_32k_r16_ruler_cwe.yaml # one VerKV sweep
 ./launch_local.sh "0 1 2 3" sweeps/qwen3-4b_32k_*.yaml sweeps_baselines/qwen3-4b_32k_*.yaml  # several GPUs
 python score_grid.py                                                          # writes results.csv
 ```

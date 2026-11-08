@@ -1,10 +1,10 @@
 # vLLM prototype
 
-Implementation of VerifiedKV in vLLM 0.29, used for the latency and throughput results in the paper.
+Implementation of VerKV in vLLM 0.29, used for the latency and throughput results in the paper.
 
 | Path | Contents |
 |---|---|
-| `offload_package/` | Host offload, staging, scoring and the VerifiedKV decision kernels |
+| `offload_package/` | Host offload, staging, scoring and the VerKV decision kernels |
 | `skylight/` | vLLM sparse attention backend |
 | `vllm-0.29.0/` | Modified copy of vLLM 0.29.0 |
 | `benchmarks/` | Benchmark runners and result tools |

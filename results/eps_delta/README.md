@@ -1,6 +1,6 @@
 # Tolerance and failure probability sweep (RULER, 16x)
 
-This folder holds the sweep of the certificate's error target ε and failure probability δ. VerifiedKV runs with
+This folder holds the sweep of the certificate's error target ε and failure probability δ. VerKV runs with
 KVzip + 2-bit sketch at 16× (compression_ratio 0.9375) and a 128-token shortlist, for
 ε ∈ {0.01, 0.05, 0.1, 0.2, 0.3} × δ ∈ {0.02, 0.05, 0.1}, plus dense: 16 arms per model.
 

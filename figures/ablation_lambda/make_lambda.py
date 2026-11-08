@@ -42,7 +42,7 @@ mpl.rcParams.update({
 
 INK = "#000000"
 GRID = "#d9d9d9"
-# Exact weights are the ideal reference (gray); the deployed sketch is what VerifiedKV runs (its blue).
+# Exact weights are the ideal reference (gray); the deployed sketch is what VerKV runs (its blue).
 STYLE = {
     "exact": dict(color="#6b6b6b", linestyle="-", label=r"exact weights $w_i$"),
     "sketch": dict(color="#4a78b0", linestyle=(0, (4, 1.5)), label=r"2-bit sketch $\hat w_i$ (deployed)"),

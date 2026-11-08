@@ -1,4 +1,4 @@
-"""VerifiedKV attention press used in all quality experiments.
+"""VerKV attention press used in all quality experiments.
 
 The attention bias is bit-identical to press_reference.py (tests/test_press.py). This version removes every
 statistics-only computation. The certificate uses chernoff_vec.kstar_fast unless VKV_VEC=0.
@@ -17,11 +17,11 @@ from kvpress.presses.bernoulli_press import BernoulliPress, transform_scores_for
 from kvpress.presses.cached_kvzip_press import CachedKVzipPress
 from kvpress.utils import get_cache_metadata
 
-from verifiedkv import algo
-from verifiedkv import chernoff
+from verkv import algo
+from verkv import chernoff
 
 if os.environ.get("VKV_VEC", "1") == "1":  # lambda-vectorised Chernoff (chernoff_vec.py), the default; VKV_VEC=0: loop version
-    from verifiedkv import chernoff_vec
+    from verkv import chernoff_vec
     chernoff.kstar_fast = chernoff_vec.kstar_fast
 
 CHUNK = 6_000_000  # KV heads x rows x ctx elements per block of the float64 plan

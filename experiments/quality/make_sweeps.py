@@ -1,4 +1,4 @@
-"""Write the sweep files: sweeps/ (VerifiedKV), sweeps_baselines/ (Dense, KVzip, Fast KVzip, PoissonComp) and
+"""Write the sweep files: sweeps/ (VerKV), sweeps_baselines/ (Dense, KVzip, Fast KVzip, PoissonComp) and
 sweeps_smoke/. The output is deterministic, and the files are committed.
 
     python make_sweeps.py

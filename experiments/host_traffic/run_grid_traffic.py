@@ -1,5 +1,5 @@
 """Host traffic experiment: the harness of experiments/quality/run_grid.py, with vkv_final_fastkvzip built on
-verifiedkv/press_reference.py through experiments/adherence/press_adh.py, so every cell also writes traffic.json.
+verkv/press_reference.py through experiments/adherence/press_adh.py, so every cell also writes traffic.json.
 
     python -u run_grid_traffic.py --sweep <sweep>.yaml
 
@@ -73,7 +73,7 @@ import evaluate  # noqa: E402
 import evaluate_registry  # noqa: E402
 import arms  # noqa: E402
 import press_adh  # noqa: E402  (routes vkv_final states to the instrumented copy)
-from verifiedkv import press_reference as press_final  # noqa: E402
+from verkv import press_reference as press_final  # noqa: E402
 from dataclasses import dataclass  # noqa: E402
 from kvpress.presses.bernoulli_press import BernoulliPress  # noqa: E402
 from kvpress.presses.fastkvzip_press import FastKVzipScorer  # noqa: E402

@@ -1,6 +1,6 @@
-"""VerifiedKV press with extra statistics for the error adherence experiment.
+"""VerKV press with extra statistics for the error adherence experiment.
 
-The decision code is vkv_final_bias from verifiedkv/press_reference.py, copied unchanged. Only statistics are added
+The decision code is vkv_final_bias from verkv/press_reference.py, copied unchanged. Only statistics are added
 (marked "# adh"). Importing this module routes the attention hook for "vkv_final" states here.
 """
 
@@ -10,8 +10,8 @@ import sys
 import torch
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-from verifiedkv import press_reference as pf  # noqa: E402  (installs its own hook first; ours replaces it below)
-from verifiedkv.press_reference import CHUNK, VkvFinalPress, algo, chernoff, nfp, vkv_final_algo  # noqa: E402,F401
+from verkv import press_reference as pf  # noqa: E402  (installs its own hook first; ours replaces it below)
+from verkv.press_reference import CHUNK, VkvFinalPress, algo, chernoff, nfp, vkv_final_algo  # noqa: E402,F401
 
 EPS_GRID = (0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5)
 LOG_EDGES = torch.arange(-6.0, 2.0001, 0.05, dtype=torch.float64)  # 161 edges -> 162 bins (under/overflow at ends)

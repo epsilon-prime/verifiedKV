@@ -1,11 +1,11 @@
 """The arms of the quality experiments, registered in the press registry of the evaluation harness.
 
-    vkv_final_kvzip       VerifiedKV(C=KVzip, A=2-bit sketch)
-    vkv_final_fastkvzip   VerifiedKV(C=Fast KVzip, A=2-bit sketch)
-    vkv_final_perfect     VerifiedKV(C=KVzip, A=perfect sketch), with 2% of the cache charged for the sketch
+    vkv_final_kvzip       VerKV(C=KVzip, A=2-bit sketch)
+    vkv_final_fastkvzip   VerKV(C=Fast KVzip, A=2-bit sketch)
+    vkv_final_perfect     VerKV(C=KVzip, A=perfect sketch), with 2% of the cache charged for the sketch
 
 The harness sets compression_ratio. The sample keeps 1 - compression_ratio - charge of all KV entries, including 64
-sink and 64 local tokens. All settings are in verifiedkv/presets.py.
+sink and 64 local tokens. All settings are in verkv/presets.py.
 """
 
 import os
@@ -19,7 +19,7 @@ sys.path.insert(0, str(REPO))
 import evaluate_registry  # noqa: E402  (evaluation/ is on sys.path, set by run_grid.py)
 from kvpress.presses.cached_kvzip_press import CachedKVzipPress  # noqa: E402
 from kvpress.presses.fastkvzip_press import FastKVzipScorer  # noqa: E402
-from verifiedkv.presets import DELTA, EPS0, FIXED_CHARGE_PERFECT, SHORTLIST_HEAD, VkvFinalGridPress, build  # noqa: E402
+from verkv.presets import DELTA, EPS0, FIXED_CHARGE_PERFECT, SHORTLIST_HEAD, VkvFinalGridPress, build  # noqa: E402
 
 ARMS = ("vkv_final_kvzip", "vkv_final_fastkvzip", "vkv_final_perfect")
 

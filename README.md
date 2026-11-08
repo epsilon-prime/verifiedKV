@@ -1,8 +1,8 @@
-# VerifiedKV
+# VerKV
 
-Code for the paper "Fetch What You Need, When You Need It: Verified KV Cache Compression for LLM Inference".
+Code for the paper "Verify Before You Fetch: Reliable KV Cache Compression for LLM Inference".
 
-VerifiedKV keeps a Poisson sample of the KV cache on the GPU and the full cache in host memory. At each decoding step, a
+VerKV keeps a Poisson sample of the KV cache on the GPU and the full cache in host memory. At each decoding step, a
 certificate bounds the attention error of the sample. Tokens are fetched from host memory only while the bound exceeds
 a user-specified tolerance.
 
@@ -10,7 +10,7 @@ a user-specified tolerance.
 
 | Path | Contents |
 |---|---|
-| `verifiedkv/` | The method: sampling, certificate, fetch selection and press |
+| `verkv/` | The method: sampling, certificate, fetch selection and press |
 | `kvpress/`, `evaluation/` | Fork of NVIDIA kvpress and its evaluation harness |
 | `experiments/` | Scripts for the quality, adherence, shrinkage and host traffic experiments |
 | `serving/` | vLLM prototype used for the latency and throughput experiments |
@@ -24,8 +24,8 @@ a user-specified tolerance.
 Python 3.11 and a CUDA GPU are required.
 
 ```bash
-git clone https://github.com/skylight-org/vkv.git && cd vkv
-conda create -n verifiedkv python=3.11 -y && conda activate verifiedkv
+git clone https://github.com/epsilon-prime/verifiedKV.git && cd verifiedKV
+conda create -n verkv python=3.11 -y && conda activate verkv
 pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
 pip install -r requirements.txt
 pip install -e . --no-deps
@@ -35,7 +35,7 @@ pip install -e . --no-deps
 
 ```python
 from transformers import pipeline
-from verifiedkv import make_press
+from verkv import make_press
 
 pipe = pipeline("kv-press-text-generation", model="Qwen/Qwen3-4B-Instruct-2507", device_map="auto",
                 dtype="auto", model_kwargs={"attn_implementation": "sdpa"})

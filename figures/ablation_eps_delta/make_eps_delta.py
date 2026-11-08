@@ -2,7 +2,7 @@
 """eps x delta ablation figure: how fetching and quality change with the certificate's tolerance and failure probability.
 
 Input: eps_delta_rows.csv, a copy of results/eps_delta/eps_delta_rows.csv (commit 15d5169):
-one row per (model, context, arm, task, RULER row). VerifiedKV (KVzip) at 16x, 2-bit sketch, 128-token shortlist;
+one row per (model, context, arm, task, RULER row). VerKV (KVzip) at 16x, 2-bit sketch, 128-token shortlist;
 eps in {0.01, 0.05, 0.1, 0.2, 0.3} x delta in {0.02, 0.05, 0.1}, plus Dense. Only rows every arm finished
 (in_cells = 1) are used, so every arm is compared on the same contexts.
 
@@ -44,7 +44,7 @@ mpl.rcParams.update({
 EPS = [0.01, 0.05, 0.1, 0.2, 0.3]
 DELTAS = [0.02, 0.05, 0.1]
 RUNNING = (0.05, 0.1)  # eps0, delta of the main results
-# delta is ordered: three steps of the VerifiedKV blue, darker = stricter (smaller delta); marker shape repeats it.
+# delta is ordered: three steps of the VerKV blue, darker = stricter (smaller delta); marker shape repeats it.
 DCOLOR = {0.02: "#1f3f6e", 0.05: "#4a78b0", 0.1: "#7fa6d6"}
 DMARKER = {0.02: "s", 0.05: "o", 0.1: "^"}
 INK = "#000000"

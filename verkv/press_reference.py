@@ -1,11 +1,11 @@
-"""VerifiedKV reference press, with online statistics. This docstring is the short
+"""VerKV reference press, with online statistics. This docstring is the short
 version.
 
 What happens to one context (the code path is in brackets):
 
 1. Prefill and scoring [kvpress BernoulliPress around CachedKVzipPress]: the full KV cache is built and KVzip scores
    every (layer, KV head, token).
-2. Residency and draw [VkvFinalPress._compress_post -> verifiedkv/algo.residency]: keep probabilities r = min(1, c * score)
+2. Residency and draw [VkvFinalPress._compress_post -> verkv/algo.residency]: keep probabilities r = min(1, c * score)
    with ONE global c, chosen so that the expected kept fraction equals the budget left after paying for the sketch:
    (1 - compression_ratio) - sketch_frac. The first 64 (sinks) and last 64 (window) context tokens get r = 1.
    Each token is then kept with probability r (one Bernoulli draw, seeded by the context tokens).
@@ -18,10 +18,10 @@ What happens to one context (the code path is in brackets):
       Their keys are read from the host and scored exactly (fixed buffer: 128 keys per KV head per forward).
    b. Plan weights per row: exact weights for resident-for-sure tokens and the shortlist, sketch weights for the rest
       of the tail (tail = tokens with r < 1).
-   c. Certificate [verifiedkv/algo.prepare + chernoff.kstar_fast]: truncation set T* (MSE rule), fetch order by the
+   c. Certificate [verkv/algo.prepare + chernoff.kstar_fast]: truncation set T* (MSE rule), fetch order by the
       epsilon-gradient ("grad"), and the smallest k such that the Chernoff bound gives
       P(|B_hat - B| > eps0 * B) <= delta. The first k tail tokens of the order are fetched.
-   d. Attention bias [verifiedkv/algo.attention_bias]: 0 on resident-for-sure, fetched and sampled-truncated tokens,
+   d. Attention bias [verkv/algo.attention_bias]: 0 on resident-for-sure, fetched and sampled-truncated tokens,
       log(1/r) on the other sampled tail tokens (Horvitz-Thompson reweighting), -inf on everything else.
    Nothing persists: every forward starts again from the draw.
 
@@ -48,8 +48,8 @@ from kvpress.presses.bernoulli_press import BernoulliPress, transform_scores_for
 from kvpress.presses.cached_kvzip_press import CachedKVzipPress
 from kvpress.utils import get_cache_metadata
 
-from verifiedkv import algo
-from verifiedkv import chernoff
+from verkv import algo
+from verkv import chernoff
 
 CHUNK = 6_000_000  # KV heads x rows x ctx elements per block of the float64 plan
 KINDS = ("question", "decode")

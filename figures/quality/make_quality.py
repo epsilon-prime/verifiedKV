@@ -28,7 +28,7 @@ import pandas as pd
 
 # The perfect-sketch arm (vkv_final_perfect) is left out.
 # Labels follow the paper: vkv_nofetch_kvzip = PoissonComp (Poisson sample, unbiased 1/r weights, no fetch);
-# vkv_final_* = VerifiedKV with KVzip / Fast KVzip scores.
+# vkv_final_* = VerKV with KVzip / Fast KVzip scores.
 METHODS = ["kvzip", "fastkvzip", "vkv_nofetch_kvzip", "vkv_final_kvzip", "vkv_final_fastkvzip"]
 TABLE_METHODS = ["dense"] + METHODS
 LABELS = {
@@ -36,8 +36,8 @@ LABELS = {
     "kvzip": "KVzip",
     "fastkvzip": "Fast KVzip",
     "vkv_nofetch_kvzip": "PoissonComp (KVzip)",
-    "vkv_final_kvzip": "VerifiedKV (KVzip)",
-    "vkv_final_fastkvzip": "VerifiedKV (Fast KVzip)",
+    "vkv_final_kvzip": "VerKV (KVzip)",
+    "vkv_final_fastkvzip": "VerKV (Fast KVzip)",
 }
 SHORT = {
     "dense": "Dense",
@@ -65,7 +65,7 @@ mpl.rcParams.update({
 })
 
 # Encoding (user's choice): eviction baselines gray (KVzip solid, Fast KVzip dashed); PoissonComp (no fetch) green;
-# the two VerifiedKV arms muted blue (KVzip scores, solid) and light blue (Fast KVzip scores, dashed), so they stay apart when they
+# the two VerKV arms muted blue (KVzip scores, solid) and light blue (Fast KVzip scores, dashed), so they stay apart when they
 # overlap. Line style repeats the scorer (solid = KVzip, dashed = Fast KVzip); marker shape repeats the family.
 INK = "#000000"
 GRID = "#d9d9d9"
@@ -233,12 +233,12 @@ def write_appendix_tables(df: pd.DataFrame, out: Path) -> None:
 BAR_MODELS = [MODELS[1], MODELS[0], MODELS[2]]  # bar grid: Qwen3.5-9B first
 # Bar grid also shows the exact-sketch reference (plans on exact weights; an oracle), hatched light blue.
 BAR_METHODS = METHODS + ["vkv_final_perfect"]
-# Legend: VerifiedKV (C = scorer, A = sketch), as in the paper's notation.
+# Legend: VerKV (C = scorer, A = sketch), as in the paper's notation.
 BAR_LABELS = {**LABELS,
               "vkv_nofetch_kvzip": r"PoissonComp ($\mathcal{C}$ = KVzip)",
-              "vkv_final_kvzip": r"VerifiedKV ($\mathcal{C}$ = KVzip, $\mathcal{A}$ = 2-bit sketch)",
-              "vkv_final_fastkvzip": r"VerifiedKV ($\mathcal{C}$ = Fast KVzip, $\mathcal{A}$ = 2-bit sketch)",
-              "vkv_final_perfect": r"VerifiedKV ($\mathcal{C}$ = KVzip, $\mathcal{A}$ = perfect sketch)"}
+              "vkv_final_kvzip": r"VerKV ($\mathcal{C}$ = KVzip, $\mathcal{A}$ = 2-bit sketch)",
+              "vkv_final_fastkvzip": r"VerKV ($\mathcal{C}$ = Fast KVzip, $\mathcal{A}$ = 2-bit sketch)",
+              "vkv_final_perfect": r"VerKV ($\mathcal{C}$ = KVzip, $\mathcal{A}$ = perfect sketch)"}
 BAR_COLOR = {"kvzip": "#6b6b6b", "fastkvzip": "#b5b5b5", "vkv_nofetch_kvzip": "#55a868",
              "vkv_final_kvzip": "#4a78b0", "vkv_final_fastkvzip": "#9fc4e6"}
 

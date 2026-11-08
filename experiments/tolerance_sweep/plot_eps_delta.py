@@ -98,7 +98,7 @@ axes[1][0].set_ylabel("RULER score")
 keys = [Line2D([], [], ls="", marker="o", color=ECOL[e], mec="black", mew=0.4, label=f"ε = {e}") for e in EPS]
 keys += [Line2D([], [], ls="", marker=DMARK[d], color="white", mec="black", label=f"δ = {d}") for d in DEL]
 fig.legend(handles=keys, loc="upper center", ncol=8, fontsize=8.5, bbox_to_anchor=(0.5, 0.955), frameon=False)
-fig.suptitle(f"VerifiedKV ε × δ grid at 16× · RULER-{args.context_k}K (cwe, qa_1, niah_multikey_3, niah_multivalue)",
+fig.suptitle(f"VerKV ε × δ grid at 16× · RULER-{args.context_k}K (cwe, qa_1, niah_multikey_3, niah_multivalue)",
              fontsize=11)
 fig.tight_layout(rect=(0, 0, 1, 0.93))
 fig.savefig(out, dpi=150)

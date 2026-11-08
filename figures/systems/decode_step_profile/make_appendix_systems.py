@@ -2,7 +2,7 @@
 """Appendix systems figures (vLLM, Qwen3-4B, RULER, 16x, Fast KVzip scores), in the paper's style.
 
 Inputs (next to this script, from the systems runs): batch_scaling.csv (32K), batch_scaling_128k.csv, eps_sweep_timing.csv,
-step_time_breakdown.csv, pcie_link.csv. All VerifiedKV runs here use delta = 0.05.
+step_time_breakdown.csv, pcie_link.csv. All VerKV runs here use delta = 0.05.
 
 Outputs ({png,pdf}):
   sys_batch_scaling   2x3: rows 32K / 128K; decode throughput, TPOT (median) and TTFT (median) vs batch size, log y
@@ -41,7 +41,7 @@ mpl.rcParams.update({
 
 INK, GRID = "#000000", "#d9d9d9"
 # Same palette as Figures 3 and 4: Dense (offload) black, Dense (resident) dark gray, Fast KVzip light gray,
-# VerifiedKV eps0 = 0.05 dark blue, eps0 = 0.5 light blue.
+# VerKV eps0 = 0.05 dark blue, eps0 = 0.5 light blue.
 C_OFF, C_RES, C_FKZ, C_V05, C_V5 = "#000000", "#6b6b6b", "#b5b5b5", "#2f5d94", "#7fabd9"
 
 
@@ -52,7 +52,7 @@ def name_color(method: str, eps) -> tuple[str, str, str]:
         return "Dense (resident)", C_RES, "D"
     if method == "fastkvzip_evict":
         return "Fast KVzip", C_FKZ, "^"
-    return rf"VerifiedKV ($\varepsilon_0={float(eps):g}$)", C_V05 if float(eps) < 0.2 else C_V5, "o"
+    return rf"VerKV ($\varepsilon_0={float(eps):g}$)", C_V05 if float(eps) < 0.2 else C_V5, "o"
 
 
 def style(ax) -> None:
@@ -120,7 +120,7 @@ def eps_sweep(here: Path) -> None:
     hs = [plt.Line2D([], [], color=C_V05, linewidth=1.2), plt.Line2D([], [], color=C_OFF, linewidth=0.8),
           plt.Line2D([], [], color="#888888", linewidth=1.0), plt.Line2D([], [], color="#888888", linewidth=1.0,
                                                                     linestyle=(0, (3.5, 1.5)))]
-    fig.legend(hs, ["VerifiedKV", "Dense (offload)", "32K", "128K"], loc="lower center", ncol=4, frameon=False,
+    fig.legend(hs, ["VerKV", "Dense (offload)", "32K", "128K"], loc="lower center", ncol=4, frameon=False,
                fontsize=7, handlelength=1.8, columnspacing=0.9, bbox_to_anchor=(0.5, 0.93))
     save(fig, here / "sys_eps_sweep")
 
@@ -158,7 +158,7 @@ def step_breakdown(here: Path) -> None:
 def pcie(here: Path) -> None:
     df = pd.read_csv(here / "pcie_link.csv")
     y = np.arange(len(df))[::-1]
-    colors = [C_V05 if m == "vkv" else name_color(m, e)[1] for m, e in zip(df["method"], df["eps"])]  # one blue for VerifiedKV
+    colors = [C_V05 if m == "vkv" else name_color(m, e)[1] for m, e in zip(df["method"], df["eps"])]  # one blue for VerKV
     fig, ax = plt.subplots(figsize=(3.25, 1.75))
     ax.barh(y, df["pcie_link_util_pct"], height=0.62, color=colors, edgecolor="white", linewidth=0.3)
     for yi, pct, gbs in zip(y, df["pcie_link_util_pct"], df["pcie_h2d_GBs"]):

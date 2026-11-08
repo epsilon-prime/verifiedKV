@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch-statistics table (Section 4.5): how often and how much VerifiedKV fetches, as % of the full KV cache.
+"""Fetch-statistics table (Section 4.5): how often and how much VerKV fetches, as % of the full KV cache.
 
 (a) Qwen3-4B, RULER-32K, 16x, KVzip scores, delta = 0.1, eps0 in {0.01, 0.05, 0.1, 0.3}, 2-bit and exact sketch, split into
     the question pass and the decode steps. Source: experiments/adherence/{csv,csv_perfect}/rows.csv (8 answers,

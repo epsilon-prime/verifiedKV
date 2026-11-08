@@ -7,8 +7,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from verifiedkv import chernoff_vec as cv  # noqa: E402
-from verifiedkv.chernoff_vec import algo, chernoff  # noqa: E402
+from verkv import chernoff_vec as cv  # noqa: E402
+from verkv.chernoff_vec import algo, chernoff  # noqa: E402
 
 dev = "cuda"
 F64 = torch.float64

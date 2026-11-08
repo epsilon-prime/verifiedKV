@@ -28,7 +28,7 @@ import sys
 
 import torch
 
-from verifiedkv import algo
+from verkv import algo
 
 F64 = torch.float64
 GRID = torch.logspace(-1, 4.5, 32, dtype=F64)  # lambda * B~

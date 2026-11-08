@@ -7,8 +7,8 @@ import sys
 
 import torch
 
-from verifiedkv import algo
-from verifiedkv import chernoff
+from verkv import algo
+from verkv import chernoff
 
 F64 = torch.float64
 GRID = chernoff.GRID

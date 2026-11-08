@@ -1,4 +1,4 @@
-"""The settings used in the paper, and make_press, the entry point for using VerifiedKV."""
+"""The settings used in the paper, and make_press, the entry point for using VerKV."""
 
 from dataclasses import dataclass
 
@@ -6,7 +6,7 @@ from kvpress.presses.bernoulli_press import BernoulliPress
 from kvpress.presses.cached_kvzip_press import CachedKVzipPress
 from kvpress.presses.fastkvzip_press import FastKVzipScorer
 
-from verifiedkv import press as press_grid
+from verkv import press as press_grid
 
 EPS0 = 0.05  # relative error target of the certificate
 DELTA = 0.1  # allowed failure probability per decision
@@ -39,7 +39,7 @@ def build(scorer, eps0=EPS0, delta=DELTA, shortlist_head=SHORTLIST_HEAD, **kw) -
 
 def make_press(compression_ratio: float = 0.9375, scorer: str = "kvzip", sketch: str = "2-bit", eps0: float = EPS0,
                delta: float = DELTA, shortlist_head: int = SHORTLIST_HEAD) -> VkvFinalGridPress:
-    """VerifiedKV(C=scorer, A=sketch). compression_ratio 0.9375 keeps 1/16 of the cache on the GPU.
+    """VerKV(C=scorer, A=sketch). compression_ratio 0.9375 keeps 1/16 of the cache on the GPU.
 
     scorer: "kvzip" or "fastkvzip". sketch: "2-bit" or "perfect" (plans on the exact attention weights)."""
     scorers = {"kvzip": CachedKVzipPress, "fastkvzip": FastKVzipScorer}

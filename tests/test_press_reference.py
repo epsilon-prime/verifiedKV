@@ -1,6 +1,6 @@
 """CPU tests for the reference press:
 - the certificate code gives k* consistent with the exact curve;
-- the press computes Algorithm 2 row by row on the 2-bit sketch (reference built directly from verifiedkv/algo.py);
+- the press computes Algorithm 2 row by row on the 2-bit sketch (reference built directly from verkv/algo.py);
 - the sketch, residency and budget behave as documented."""
 
 import math
@@ -11,9 +11,9 @@ import torch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
-from verifiedkv import chernoff  # noqa: E402
-from verifiedkv import press_reference as pf  # noqa: E402
-from verifiedkv.press_reference import algo, nfp  # noqa: E402
+from verkv import chernoff  # noqa: E402
+from verkv import press_reference as pf  # noqa: E402
+from verkv.press_reference import algo, nfp  # noqa: E402
 
 DT = torch.float64
 
@@ -40,7 +40,7 @@ def make(n_kv=2, G=2, ctx=300, extra=6, d=16, seed=0, eps0=0.3, delta=0.05, shor
 
 
 def reference(query, key, state, scaling, C_head=None):
-    """Algorithm 2 row by row with verifiedkv/algo.py and the exact Chernoff curve: bias [H, q_len, ctx]."""
+    """Algorithm 2 row by row with verkv/algo.py and the exact Chernoff curve: bias [H, q_len, ctx]."""
     cfg, r, keep = state["vkv_final"], state["r"][0], state["keep"][0]
     n_kv, ctx = r.shape
     H, q_len = query.shape[1], query.shape[2]

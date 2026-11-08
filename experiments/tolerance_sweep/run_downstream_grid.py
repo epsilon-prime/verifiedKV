@@ -1,4 +1,4 @@
-"""Tolerance and failure probability sweep on RULER, with generation through verifiedkv/press.py.
+"""Tolerance and failure probability sweep on RULER, with generation through verkv/press.py.
 One model load; every arm runs on every row; resumable (rows already in out/<run>/<arm>/rows.jsonl are skipped).
 
 Arms:
@@ -33,7 +33,7 @@ sys.path.insert(0, str(REPO / "evaluation"))
 import evaluate  # noqa: E402  (also patches attention through kvpress)
 from kvpress.presses.bernoulli_press import BernoulliPress  # noqa: E402
 from kvpress.presses.cached_kvzip_press import CachedKVzipPress  # noqa: E402
-from verifiedkv.press import VkvGridPress as VkvFinalPress, vkv_grid as vkv_final_algo  # noqa: E402  (routes the hook)
+from verkv.press import VkvGridPress as VkvFinalPress, vkv_grid as vkv_final_algo  # noqa: E402  (routes the hook)
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--model", default="Qwen/Qwen3-4B-Instruct-2507")

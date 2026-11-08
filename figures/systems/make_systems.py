@@ -8,7 +8,7 @@ decode_tok_s, e2e_tok_s, latency_s, fetch_GB_per_request.
 Output (one column wide): quality_throughput_latency.{png,pdf}, RULER-32K score on y against decode throughput
 (tokens/s, top x axis, dark blue) and end-to-end latency per request (s, bottom x axis reversed so faster is to the right,
 light blue). Dense (full cache recalled from host every step) as a diamond on each curve and a dotted line at its score;
-VerifiedKV as its eps0 sweep at delta = 0.1, eps0 = 0.01 / 0.05 / 0.5 labelled, the default (0.05) circled. Fast KVzip is left out (score 20,
+VerKV as its eps0 sweep at delta = 0.1, eps0 = 0.01 / 0.05 / 0.5 labelled, the default (0.05) circled. Fast KVzip is left out (score 20,
 far below the plotted range); the text gives its numbers.
 
 Usage (from the paper root, any env with pandas + matplotlib):
@@ -97,7 +97,7 @@ def plot(df: pd.DataFrame, out: Path) -> None:
           plt.Line2D([], [], color="none", marker="D", markersize=3.6, markerfacecolor=INK, markeredgecolor=INK),
           plt.Line2D([], [], color="none", marker="D", markersize=3.6, markerfacecolor="#9a9a9a",
                      markeredgecolor="#9a9a9a")]
-    labels = ["VerifiedKV, throughput (top axis)", "VerifiedKV, latency (bottom axis)",
+    labels = ["VerKV, throughput (top axis)", "VerKV, latency (bottom axis)",
               r"default $\varepsilon_0=0.05$", "Dense (offload), throughput", "Dense (offload), latency"]
     fig.legend(hs, labels, loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=2, frameon=False, fontsize=6,
                handlelength=1.6, columnspacing=1.0, handletextpad=0.4)

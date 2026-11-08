@@ -1,11 +1,11 @@
-"""Answer a question over a compressed KV cache with VerifiedKV.
+"""Answer a question over a compressed KV cache with VerKV.
 
     python examples/quickstart.py
 """
 
 from transformers import pipeline
 
-from verifiedkv import make_press
+from verkv import make_press
 
 MODEL = "Qwen/Qwen3-4B-Instruct-2507"
 

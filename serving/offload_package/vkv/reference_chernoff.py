@@ -1,4 +1,4 @@
-# Verbatim copy of verifiedkv/chernoff.py.
+# Verbatim copy of verkv/chernoff.py.
 # the certificate of vkv_final_algo); only the import of algo.py is adapted. Ground truth for
 # offload_package.vkv; do not "optimize" this file.
 

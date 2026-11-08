@@ -36,7 +36,7 @@ import evaluate  # noqa: E402  (also patches attention through kvpress)
 from kvpress.presses.bernoulli_press import BernoulliPress  # noqa: E402
 from kvpress.presses.cached_kvzip_press import CachedKVzipPress  # noqa: E402
 import press_adh  # noqa: E402  (routes kvpress's needle hook to the instrumented copy)
-from verifiedkv.press_reference import VkvFinalPress, vkv_final_algo  # noqa: E402
+from verkv.press_reference import VkvFinalPress, vkv_final_algo  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--model", default="Qwen/Qwen3-4B-Instruct-2507")

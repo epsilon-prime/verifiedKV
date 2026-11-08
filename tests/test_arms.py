@@ -10,7 +10,7 @@ sys.path.insert(0, str(HERE.parent / "evaluation"))
 sys.path.insert(0, str(HERE.parent / "experiments" / "quality"))
 import arms  # noqa: E402
 import evaluate  # noqa: E402
-from verifiedkv import press as press_grid  # noqa: E402
+from verkv import press as press_grid  # noqa: E402
 from kvpress.presses.cached_kvzip_press import CachedKVzipPress  # noqa: E402
 from kvpress.presses.fastkvzip_press import FastKVzipScorer  # noqa: E402
 

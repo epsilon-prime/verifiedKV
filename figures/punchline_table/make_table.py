@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Punchline table: quality, GPU memory and fetch for VerifiedKV (Fast KVzip scores), three models, averaged over the
+"""Punchline table: quality, GPU memory and fetch for VerKV (Fast KVzip scores), three models, averaged over the
 four benchmarks RULER-32K, RULER-128K, LOFT-32K and LOFT-128K (18 tasks).
 
-Rows: Dense resident, Dense offload, KVzip at 8x / 16x / 32x, Fast KVzip at 8x / 16x / 32x, VerifiedKV (eps0 = 0.05,
+Rows: Dense resident, Dense offload, KVzip at 8x / 16x / 32x, Fast KVzip at 8x / 16x / 32x, VerKV (eps0 = 0.05,
 delta = 0.1) at 8x / 16x / 32x. KVzip and Fast KVzip: same GPU memory, never fetch (fetch 0 %).
 Columns per model:
   Quality  per benchmark, the mean score over its tasks (RULER 4, LOFT 5) as % of Dense; then the plain mean of the
@@ -156,7 +156,7 @@ def main() -> None:
                                                      else float("nan"))
     print("fetch % per token by benchmark:\n", per_bench.unstack(["dataset", "context_k"]).round(1))
 
-    # Blocks: Dense, KVzip, Fast KVzip (evictions: same GPU memory, never fetch), VerifiedKV.
+    # Blocks: Dense, KVzip, Fast KVzip (evictions: same GPU memory, never fetch), VerKV.
     order = [(m, r) for m in ("kvz", "fkz", "vkv") for r in RATES]
     label = {"vkv": "\\method{{}} ${}\\times$", "fkz": "Fast KVzip ${}\\times$", "kvz": "KVzip ${}\\times$"}
     rows = {"Dense (resident)": [], "Dense (offload)": []}
@@ -190,7 +190,7 @@ def main() -> None:
         "\\midrule",
     ]
     for i, (name, vals) in enumerate(rows.items()):
-        if i in (2, 2 + len(RATES), 2 + 2 * len(RATES)):  # rules between the Dense, KVzip, Fast KVzip, VerifiedKV blocks
+        if i in (2, 2 + len(RATES), 2 + 2 * len(RATES)):  # rules between the Dense, KVzip, Fast KVzip, VerKV blocks
             lines.append("\\midrule")
         lines.append(name + " & " + " & ".join(vals) + " \\\\")
     lines += ["\\bottomrule", "\\end{tabular}", ""]

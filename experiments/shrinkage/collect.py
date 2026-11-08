@@ -5,7 +5,7 @@ For one row (query head x position) with exact tail weights w_i, keep probabilit
     B_hat = sure + sum_{i in S cap T} w_i + sum_{i in S \\ T} w_i / r_i          (S = the Bernoulli draw)
     MSE(T) = (b0 + sum_T w(1-r))^2 + sum_T w^2 r(1-r) + sum_{tail \\ T} w^2 (1-r)/r
 (b0 = mass of r = 0 entries, always lost). T_m = the first m entries by decreasing jump J = w(1-r)/r, the order the
-MSE rule (verifiedkv/algo.truncation) walks; T* = that rule's stopping point. Exact: no sampling. --mc N also checks the
+MSE rule (verkv/algo.truncation) walks; T* = that rule's stopping point. Exact: no sampling. --mc N also checks the
 closed form against N Monte Carlo draws on a few rows.
 
 The press is vkv_final with plan_weights "perfect" (its plan weights are then the exact weights) and the same draw
@@ -30,9 +30,9 @@ sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "evaluation"))
 sys.path.insert(0, str(REPO / "experiments" / "quality"))
 import evaluate  # noqa: E402
-import arms  # noqa: E402  (VkvFinalGridPress; imports verifiedkv.press, which routes the attention hook)
-from verifiedkv import press as pg  # noqa: E402
-from verifiedkv import chernoff  # noqa: E402  (kstar_fast is the vectorised one)
+import arms  # noqa: E402  (VkvFinalGridPress; imports verkv.press, which routes the attention hook)
+from verkv import press as pg  # noqa: E402
+from verkv import chernoff  # noqa: E402  (kstar_fast is the vectorised one)
 from kvpress.presses.cached_kvzip_press import CachedKVzipPress  # noqa: E402
 
 ap = argparse.ArgumentParser()
@@ -139,7 +139,7 @@ def kstars(W, R, Tl, S0, delta):
 
 def exact_block(shape):
     """Exact plan weights and exact mass outside the tail for the current planner block, recomputed from the layer's
-    query / key exactly as verifiedkv.press.vkv_grid_bias does for plan_weights "perfect" (same blocking, same masks)."""
+    query / key exactly as verkv.press.vkv_grid_bias does for plan_weights "perfect" (same blocking, same masks)."""
     query, key, state, scaling = CTX["qk"]
     r = state["r"]
     _, n_kv, ctx = r.shape

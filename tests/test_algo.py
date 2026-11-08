@@ -1,4 +1,4 @@
-"""Tests for verifiedkv.algo against brute-force recomputation and Monte Carlo (CPU, float64, synthetic heads)."""
+"""Tests for verkv.algo against brute-force recomputation and Monte Carlo (CPU, float64, synthetic heads)."""
 
 import itertools
 import math
@@ -9,7 +9,7 @@ import pytest
 import torch
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from verifiedkv import algo  # noqa: E402
+from verkv import algo  # noqa: E402
 
 DT = torch.float64
 

@@ -1,4 +1,4 @@
-"""verifiedkv.press gives bit-identical attention biases to verifiedkv.press_reference (CPU)."""
+"""verkv.press gives bit-identical attention biases to verkv.press_reference (CPU)."""
 import os
 import sys
 
@@ -7,8 +7,8 @@ import torch
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from verifiedkv import press as pg  # noqa: E402
-from verifiedkv import press_reference as pf  # noqa: E402
+from verkv import press as pg  # noqa: E402
+from verkv import press_reference as pf  # noqa: E402
 from test_press_reference import make  # noqa: E402  (the branch's fixture)
 
 
