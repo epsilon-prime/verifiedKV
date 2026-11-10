@@ -1,6 +1,7 @@
 # VerKV
 
-Code for the paper "Verify Before You Fetch: Reliable KV Cache Compression for LLM Inference".
+Code for the paper "Verify Before You Fetch: Reliable KV Cache Compression for LLM Inference"
+([arXiv:2611.11319](https://arxiv.org/abs/2611.11319)).
 
 VerKV keeps a Poisson sample of the KV cache on the GPU and the full cache in host memory. At each decoding step, a
 certificate bounds the attention error of the sample. Tokens are fetched from host memory only while the bound exceeds
@@ -65,6 +66,20 @@ python -m pytest -q tests
 - Latency and throughput: `serving/README.md`
 - Figures and tables: `figures/README.md`
 - Reported values: `results/README.md`
+
+## Citation
+
+```bibtex
+@misc{jha2026verify,
+  title         = {Verify Before You Fetch: Reliable KV Cache Compression for LLM Inference},
+  author        = {Jha, Devanshu and Kumar, Gaurav and Chowdhury, Agniva and Agrawal, Kumar Krishna and Desai, Aditya},
+  year          = {2026},
+  eprint        = {2611.11319},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2611.11319}
+}
+```
 
 ## License
 
